@@ -1,0 +1,6 @@
+{
+  "name": "Belajarkuy",
+  "description": "Belajarkuy — Learn Smarter, Not Harder. Platform ekosistem pembelajaran berbasis Google Gemini AI untuk memahami dokumen belajar, latihan soal interaktif, audio visual learning, dan pelacakan progres akademik.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

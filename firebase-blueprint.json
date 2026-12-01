@@ -1,0 +1,384 @@
+{
+  "entities": {
+    "Counter": {
+      "title": "Counter",
+      "description": "Atomic sequence counter for unique NIP and Student ID generation.",
+      "type": "object",
+      "properties": {
+        "nextSequence": {
+          "type": "integer",
+          "description": "Next atomic integer sequence value."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last increment."
+        }
+      },
+      "required": ["nextSequence", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registered administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Belajarkuy learner profile, gamification stats, and digital student card metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 500000 },
+        "educationLevel": { "type": "string", "enum": ["SD", "SMP", "SMA/SMK", "Mahasiswa", "Umum"] },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "nip": { "type": "string", "maxLength": 64 },
+        "studentId": { "type": "string", "maxLength": 32 },
+        "studentCode": { "type": "string", "maxLength": 32 },
+        "sequenceNumber": { "type": "integer" },
+        "customChars": { "type": "string", "maxLength": 8 },
+        "status": { "type": "string", "enum": ["Active", "Suspended"] },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "lastStudyDate": { "type": "string", "maxLength": 32 },
+        "totalMaterials": { "type": "integer" },
+        "totalQuizzes": { "type": "integer" },
+        "averageScore": { "type": "number" },
+        "achievements": { "type": "array", "description": "Unlocked achievement titles (up to 50 badges across Pelajar, Mahasiswa, and Dedikasi)." },
+        "settings": { "type": "object", "description": "User UI preferences including theme, colorPalette, sound, notifications, privacy, voice, and explanation style." },
+        "onboardingCompleted": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "name",
+        "educationLevel",
+        "role",
+        "nip",
+        "studentId",
+        "studentCode",
+        "sequenceNumber",
+        "customChars",
+        "status",
+        "xp",
+        "level",
+        "coins",
+        "streak",
+        "totalMaterials",
+        "totalQuizzes",
+        "averageScore",
+        "achievements",
+        "settings",
+        "onboardingCompleted",
+        "joinedAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public-safe gamification leaderboard record without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "educationLevel": { "type": "string", "maxLength": 32 },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "studentCode": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "educationLevel", "xp", "level", "streak", "studentCode", "updatedAt"]
+    },
+    "StudyDocument": {
+      "title": "StudyDocument",
+      "description": "Uploaded learning material processed by Gemini AI into structured chapters and explanations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "fileName": { "type": "string", "maxLength": 255 },
+        "fileType": { "type": "string", "maxLength": 64 },
+        "fileSize": { "type": "integer" },
+        "educationLevel": { "type": "string", "maxLength": 32 },
+        "explanationStyle": { "type": "string", "maxLength": 64 },
+        "materialLength": { "type": "string", "maxLength": 32 },
+        "summary": { "type": "string", "maxLength": 20000 },
+        "simpleExplanation": { "type": "string", "maxLength": 20000 },
+        "applicationExamples": { "type": "string", "maxLength": 20000 },
+        "conclusion": { "type": "string", "maxLength": 10000 },
+        "chapters": { "type": "array" },
+        "mindMapData": { "type": "object" },
+        "visualSlides": { "type": "array" },
+        "sourceVerified": { "type": "boolean" },
+        "completedChapters": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "fileName",
+        "fileType",
+        "fileSize",
+        "educationLevel",
+        "explanationStyle",
+        "materialLength",
+        "summary",
+        "chapters",
+        "sourceVerified",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Evaluated quiz or challenge attempt with rubric scoring and AI feedback.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "documentId": { "type": "string", "maxLength": 128 },
+        "documentTitle": { "type": "string", "maxLength": 200 },
+        "mode": { "type": "string", "enum": ["custom", "challenge"] },
+        "challengeType": { "type": "string", "maxLength": 64 },
+        "difficulty": { "type": "string", "maxLength": 32 },
+        "questionCount": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "score": { "type": "number" },
+        "xpEarned": { "type": "integer" },
+        "coinsEarned": { "type": "integer" },
+        "timeSpentSeconds": { "type": "integer" },
+        "abilityAnalysis": { "type": "string", "maxLength": 5000 },
+        "studyRecommendations": { "type": "array" },
+        "questionsReview": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "documentTitle",
+        "mode",
+        "difficulty",
+        "questionCount",
+        "correctCount",
+        "score",
+        "xpEarned",
+        "coinsEarned",
+        "timeSpentSeconds",
+        "abilityAnalysis",
+        "questionsReview",
+        "createdAt"
+      ]
+    },
+    "FlashcardDeck": {
+      "title": "FlashcardDeck",
+      "description": "AI-generated flashcard deck with spaced repetition metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "documentId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "cards": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "cards", "createdAt", "updatedAt"]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "Smart Learning Path and Exam Preparation schedule.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "targetExamDate": { "type": "string", "maxLength": 32 },
+        "dailyMinutes": { "type": "integer" },
+        "tasks": { "type": "array" },
+        "aiRecommendation": { "type": "string", "maxLength": 5000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "dailyMinutes", "tasks", "createdAt", "updatedAt"]
+    },
+    "TutorSession": {
+      "title": "TutorSession",
+      "description": "Persisted AI Study Assistant conversation anchored to a study document.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "documentId": { "type": "string", "maxLength": 128 },
+        "documentTitle": { "type": "string", "maxLength": 200 },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "documentId", "documentTitle", "messages", "createdAt", "updatedAt"]
+    },
+    "StudyRoom": {
+      "title": "StudyRoom",
+      "description": "Collaborative study room hosted by a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "hostId": { "type": "string", "maxLength": 128 },
+        "hostName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "roomCode": { "type": "string", "maxLength": 16 },
+        "topic": { "type": "string", "maxLength": 250 },
+        "status": { "type": "string", "enum": ["open", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "hostId", "hostName", "title", "subject", "roomCode", "status", "createdAt", "updatedAt"]
+    },
+    "StudyRoomMessage": {
+      "title": "StudyRoomMessage",
+      "description": "Moderated message inside a Study Room.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "roomId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "content": { "type": "string", "maxLength": 2000 },
+        "isAiTutor": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roomId", "senderId", "senderName", "content", "isAiTutor", "createdAt"]
+    },
+    "ReviewFeedback": {
+      "title": "ReviewFeedback",
+      "description": "User review, bug report, or AI accuracy feedback with admin reply.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Bug Report", "AI Accuracy", "UI/UX Feedback", "Feature Request", "Learning Experience", "Other"] },
+        "rating": { "type": "integer" },
+        "message": { "type": "string", "maxLength": 3000 },
+        "screenshotUrl": { "type": "string", "maxLength": 500000 },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "resolved"] },
+        "adminReply": { "type": "string", "maxLength": 2000 },
+        "moderationStatus": { "type": "string", "enum": ["clean", "flagged"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userName", "category", "rating", "message", "status", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "ModerationLog": {
+      "title": "ModerationLog",
+      "description": "BadwordsBlocker and AI Accuracy incident log for admin review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "source": { "type": "string", "enum": ["review", "study_room", "ai_accuracy_report"] },
+        "content": { "type": "string", "maxLength": 3000 },
+        "reason": { "type": "string", "maxLength": 500 },
+        "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "status": { "type": "string", "enum": ["flagged", "reviewed", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userName", "source", "content", "reason", "severity", "status", "createdAt"]
+    },
+    "AdminMessage": {
+      "title": "AdminMessage",
+      "description": "Broadcast or direct admin announcement and certificate award notice.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "targetName": { "type": "string", "maxLength": 120 },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 3000 },
+        "messageType": { "type": "string", "enum": ["info", "certificate", "urgent"] },
+        "certificateTitle": { "type": "string", "maxLength": 200 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetUid", "targetName", "senderUid", "senderName", "title", "body", "messageType", "isRead", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/counters/{counterId}": {
+      "schema": { "$ref": "#/entities/Counter" },
+      "description": "Atomic sequence counter for unique NIP generation."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Registered administrator accounts."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles, settings, gamification stats, and Digital Student Card info."
+    },
+    "/leaderboard/{uid}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public-safe leaderboard entries without PII."
+    },
+    "/documents/{docId}": {
+      "schema": { "$ref": "#/entities/StudyDocument" },
+      "description": "AI-processed learning documents owned by users."
+    },
+    "/quizResults/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "Completed quiz and challenge evaluations."
+    },
+    "/flashcardDecks/{deckId}": {
+      "schema": { "$ref": "#/entities/FlashcardDeck" },
+      "description": "AI-generated spaced-repetition flashcard decks."
+    },
+    "/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlan" },
+      "description": "Personalized daily/weekly study and exam prep schedules."
+    },
+    "/tutorSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/TutorSession" },
+      "description": "AI Study Assistant chat histories."
+    },
+    "/studyRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/StudyRoom" },
+      "description": "Collaborative study rooms."
+    },
+    "/studyRooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/StudyRoomMessage" },
+      "description": "Messages inside a collaborative study room."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ReviewFeedback" },
+      "description": "User feedback, bug reports, and admin responses."
+    },
+    "/moderationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ModerationLog" },
+      "description": "Moderation and AI accuracy reports for admin dashboard."
+    },
+    "/adminMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/AdminMessage" },
+      "description": "Admin broadcast announcements, direct messages, and Top-1 certificate awards."
+    }
+  }
+}
